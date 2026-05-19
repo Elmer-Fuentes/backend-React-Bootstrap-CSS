@@ -5,6 +5,10 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var cors = require('cors');
 
+var connectDB = require('./config/db');
+
+
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var tasksRouter = require('./routes/tasks');
@@ -12,6 +16,18 @@ var goalsRouter = require('./routes/goals');
 
 var app = express();
 app.use(cors());
+
+async function initializeDatabase() {
+    try {
+        await connectDB();
+        console.log("MongoDB conectado exitosamente");
+    } catch (error) {
+        console.error("Error inicializando base de datos:", error);
+        process.exit(1);
+    }
+}
+
+initializeDatabase();
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -53,4 +69,4 @@ app.use(function(err, req, res, next) {
   res.json({ error: err.message });
 });
 
-module.exports = app;
+module.exports = { app, initializeDatabase };
