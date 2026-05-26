@@ -39,6 +39,8 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// MIDDLEWARE DE SEGURIDAD
+// Esto verifica que el Frontend envíe el código secreto '123456'
 app.use((req, res, next) => {
   if (req.headers.authorization && req.headers.authorization === '123456') {
     next();
@@ -69,4 +71,4 @@ app.use(function(err, req, res, next) {
   res.json({ error: err.message });
 });
 
-module.exports = { app, initializeDatabase };
+module.exports = { app, initializeDatabase }; // bin/wwww encuentra tano app (la isntancias de express) como initializeDatabase función para mongodb
