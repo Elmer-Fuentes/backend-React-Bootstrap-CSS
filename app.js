@@ -47,6 +47,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 // MIDDLEWARE DE SEGURIDAD
 // Esto verifica que el Frontend envíe el código secreto '123456'
 app.use((req, res, next) => {
+ if (req.method === 'OPTIONS') {
+    return next();
+  }
+
+  // Ahora sí, verifica el token
   if (req.headers.authorization && req.headers.authorization === '123456') {
     next();
   } else {
